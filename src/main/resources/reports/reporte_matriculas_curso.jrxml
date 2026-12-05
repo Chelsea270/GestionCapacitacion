@@ -1,0 +1,113 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="reporte_matriculas_curso" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d4c22204-c7d4-4270-92f8-a9c2dd6b1beb">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="bdcapacitacion"/>
+	<style name="Base" default="true" fontName="SansSerif" fontSize="9.0"/>
+	<style name="Titulo" forecolor="#1F3864" fontName="SansSerif" fontSize="18.0" bold="true"/>
+	<style name="Subtitulo" fontName="SansSerif" fontSize="12.0" bold="true"/>
+	<style name="Encabezado" mode="Opaque" forecolor="#FFFFFF" backcolor="#2F5597" fontName="SansSerif" fontSize="9.0" bold="true"/>
+	<style name="Negrita" fontName="SansSerif" fontSize="10.0" bold="true"/>
+	<parameter name="P_CODIGO_CURSO" class="java.lang.String"/>
+	<query language="sql"><![CDATA[
+SELECT c.codigo,
+       c.nombre AS nombre_curso,
+       c.duracion_horas,
+       c.precio,
+       m.id_matricula,
+       m.participante,
+       m.correo,
+       m.fecha_matricula,
+       m.monto_pagado,
+       m.estado
+FROM academico.cursos c
+INNER JOIN academico.matriculas m ON m.id_curso = c.id_curso
+WHERE c.codigo = $P{P_CODIGO_CURSO}
+ORDER BY m.fecha_matricula, m.id_matricula
+    ]]></query>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="nombre_curso" class="java.lang.String"/>
+	<field name="duracion_horas" class="java.lang.Integer"/>
+	<field name="precio" class="java.math.BigDecimal"/>
+	<field name="id_matricula" class="java.lang.Integer"/>
+	<field name="participante" class="java.lang.String"/>
+	<field name="correo" class="java.lang.String"/>
+	<field name="fecha_matricula" class="java.sql.Date"/>
+	<field name="monto_pagado" class="java.math.BigDecimal"/>
+	<field name="estado" class="java.lang.String"/>
+	<variable name="V_TOTAL_MONTO" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{monto_pagado}]]></expression>
+	</variable>
+	<title height="95">
+		<element kind="staticText" uuid="50c0c572-4ac3-4deb-8707-be7cbfc28165" x="0" y="0" width="555" height="30" hTextAlign="Center" vTextAlign="Middle" style="Titulo">
+			<text><![CDATA[Reporte de matrículas por curso]]></text>
+		</element>
+		<element kind="textField" uuid="1a301681-97bd-4afa-841c-f199dda35db6" x="0" y="35" width="555" height="20" vTextAlign="Middle" style="Subtitulo">
+			<expression><![CDATA["Curso: " + $F{codigo} + " - " + $F{nombre_curso}]]></expression>
+		</element>
+		<element kind="textField" uuid="549b1c73-9d40-42e4-8f4a-87bd7c63b97e" x="0" y="55" width="555" height="18" vTextAlign="Middle">
+			<expression><![CDATA["Duración: " + $F{duracion_horas} + " horas     Precio: " + new java.text.DecimalFormat("#,##0.00").format($F{precio})]]></expression>
+		</element>
+		<element kind="textField" uuid="c96b6987-279c-4565-877e-426449f77e83" x="0" y="73" width="555" height="18" vTextAlign="Middle">
+			<expression><![CDATA["Generado: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></expression>
+		</element>
+	</title>
+	<columnHeader height="22">
+		<element kind="staticText" uuid="25823d2b-1f4f-4a03-955a-ec342899c9bf" x="0" y="0" width="45" height="22" hTextAlign="Center" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="fd88a81c-90e2-4398-8c44-38674a12b562" x="45" y="0" width="140" height="22" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[Participante]]></text>
+		</element>
+		<element kind="staticText" uuid="90160c56-9b6c-4197-842b-4d10fa758423" x="185" y="0" width="170" height="22" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[Correo]]></text>
+		</element>
+		<element kind="staticText" uuid="1a4960f9-f762-4cf3-af28-47fd317f8617" x="355" y="0" width="70" height="22" hTextAlign="Center" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[Fecha]]></text>
+		</element>
+		<element kind="staticText" uuid="b885bd20-2031-4db4-8a9d-997a4cc68d12" x="425" y="0" width="65" height="22" hTextAlign="Right" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[Monto]]></text>
+		</element>
+		<element kind="staticText" uuid="28542bd4-de2e-4f24-a186-8c56ccdf70c8" x="490" y="0" width="65" height="22" hTextAlign="Center" vTextAlign="Middle" style="Encabezado">
+			<text><![CDATA[Estado]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="textField" uuid="5bd3e909-3c43-400c-81e7-265abb77518c" x="0" y="0" width="45" height="20" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{id_matricula}]]></expression>
+			</element>
+			<element kind="textField" uuid="8ff3673f-f421-4eb3-9482-358c9b5c82c1" x="45" y="0" width="140" height="20" vTextAlign="Middle">
+				<expression><![CDATA[$F{participante}]]></expression>
+			</element>
+			<element kind="textField" uuid="8a49c36b-af96-441b-9ad1-5a6ee0fced66" x="185" y="0" width="170" height="20" vTextAlign="Middle">
+				<expression><![CDATA[$F{correo}]]></expression>
+			</element>
+			<element kind="textField" uuid="711761ee-7f8c-4563-a4d0-c88b1d4a7b42" x="355" y="0" width="70" height="20" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{fecha_matricula}]]></expression>
+			</element>
+			<element kind="textField" uuid="f6c0f977-ca4f-4ce2-8b61-78ee07831518" x="425" y="0" width="65" height="20" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$F{monto_pagado}]]></expression>
+			</element>
+			<element kind="textField" uuid="c30108dd-3bec-4b0b-b138-1a03e8bb1a3d" x="490" y="0" width="65" height="20" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<element kind="line" uuid="4205c6e2-dd1b-4701-adce-a42404a7e7e8" x="0" y="19" width="555" height="1" forecolor="#D9D9D9"/>
+		</band>
+	</detail>
+	<pageFooter height="20">
+		<element kind="textField" uuid="663b1857-13c4-4f2e-890c-2fc98c5675e8" x="0" y="0" width="555" height="20" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="40">
+		<element kind="line" uuid="b52c2778-0c12-4b5e-b5b0-598cba0d2ec5" x="0" y="5" width="555" height="1"/>
+		<element kind="textField" uuid="764c1c75-9472-4860-8788-fec767c67ffe" x="0" y="12" width="250" height="20" vTextAlign="Middle" style="Negrita">
+			<expression><![CDATA["Cantidad de matrículas: " + $V{REPORT_COUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="14030d27-7f89-4a26-92f9-a40bc7a919b4" x="250" y="12" width="175" height="20" hTextAlign="Right" vTextAlign="Middle" style="Negrita">
+			<text><![CDATA[Suma de montos pagados:]]></text>
+		</element>
+		<element kind="textField" uuid="bae92c83-bf4b-414e-ad78-8324a5261ddc" x="425" y="12" width="65" height="20" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Negrita">
+			<expression><![CDATA[$V{V_TOTAL_MONTO}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

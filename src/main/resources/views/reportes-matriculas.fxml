@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.test.gestioncapacitacion.controllers.ReportesMatriculasController"
+      spacing="14" prefWidth="480">
+
+    <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Reportes de capacitación"
+           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Separator/>
+
+    <!-- Sección 1: reporte general -->
+    <Label text="Reporte general de matrículas"
+           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <Button text="Generar reporte general" maxWidth="Infinity"
+            onAction="#onGenerarReporteGeneral"/>
+    <Separator/>
+
+    <!-- Sección 2: reporte por curso -->
+    <Label text="Reporte de matrículas por curso"
+           style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Código del curso"/>
+        <TextField fx:id="txtCodigoCurso" promptText="Ejemplo: CUR-001" HBox.hgrow="ALWAYS"
+                   onAction="#onGenerarReportePorCurso"/>
+    </HBox>
+    <Button text="Generar reporte por curso" maxWidth="Infinity"
+            onAction="#onGenerarReportePorCurso"/>
+</VBox>
